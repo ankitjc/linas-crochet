@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Lina's Crochet"
+version = "1.0.0"
+id = "artifacts/linas-crochet"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24192
+
+[services.development]
+run = "pnpm --filter @workspace/linas-crochet run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/linas-crochet", "run", "build" ]
+publicDir = "artifacts/linas-crochet/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24192"
+BASE_PATH = "/"
